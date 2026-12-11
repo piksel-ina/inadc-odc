@@ -43,7 +43,7 @@ Unit tests validate product definitions and config (`tests/unit/`). `test_config
 
 ## Indexing
 
-Per-product targets use short names: `index-s2l2a`, `index-s1rtc`, `index-ls9sr`/`index-ls8sr`/`index-ls7sr`/`index-ls5sr` (surface reflectance), `index-ls9st`/`index-ls8st`/`index-ls7st`/`index-ls5st` (surface temperature), `index-s2gm` / `index-s2gm120` (geomedian), `index-flood`. Aggregates: `index-landsat`, `index-gm`, `index-all`. STAC indexing takes `Bbox`, `Date` overrides; the stack must be running.
+Per-product targets use short names: `index-s2l2a`, `index-s1rtc`, `index-ls9sr`/`index-ls8sr`/`index-ls7sr`/`index-ls5sr` (surface reflectance), `index-ls9st`/`index-ls8st`/`index-ls7st`/`index-ls5st` (surface temperature), `index-s2gm` / `index-s2gm120` (geomedian), `index-flood`, `index-fabdem`, `index-copdem` (DEMs). Aggregates: `index-landsat`, `index-gm`, `index-all`. STAC indexing takes `Bbox`, `Date` overrides; the stack must be running.
 
 ## Dependency management
 

@@ -1,0 +1,27 @@
+# FABDEM v1.2 (Forest And Buildings removed Copernicus DEM) for the Indonesia
+# GeoMAD extent. Bare-earth elevation from Copernicus GLO-30 with tree and
+# building height biases removed (Hawker et al. 2022, University of Bristol).
+# Licence: CC BY-NC-SA 4.0 (non-commercial, share-alike).
+# Attribution: FABDEM is produced using Copernicus WorldDEM-30 (c) DLR e.V.
+# 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under
+# COPERNICUS by the European Union and ESA; all rights reserved.
+---
+name: fabdem_indonesia
+description: FABDEM v1.2 bare-earth elevation (30 m) for Indonesia. Copernicus GLO-30 with forest and building height removed. Licence CC BY-NC-SA 4.0, non-commercial use only.
+metadata_type: eo3
+
+metadata:
+  product:
+    name: fabdem_indonesia
+
+storage:
+  crs: EPSG:4326
+  resolution:
+    longitude: 0.0002777777777777778
+    latitude: -0.0002777777777777778
+
+measurements:
+  - name: elevation
+    units: metre
+    dtype: float32
+    nodata: -9999
