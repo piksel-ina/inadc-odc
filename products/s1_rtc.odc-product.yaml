@@ -15,12 +15,6 @@ storage:
     latitude: -0.0002
 
 measurements:
-  - name: "hh"
-    aliases: [HH]
-    units: "1"
-    dtype: float32
-    nodata: -32768.0
-
   - name: "vv"
     aliases: [VV]
     units: "1"
@@ -29,12 +23,6 @@ measurements:
 
   - name: "vh"
     aliases: [VH]
-    units: "1"
-    dtype: float32
-    nodata: -32768.0
-
-  - name: "hv"
-    aliases: [HV]
     units: "1"
     dtype: float32
     nodata: -32768.0
