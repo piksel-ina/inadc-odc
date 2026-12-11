@@ -215,7 +215,7 @@ CollectionLsST ?= landsat-c2l2-st
 LIMIT ?= 9999
 
 .PHONY: index-s2l2a index-s1rtc index-ls9st index-ls8st index-ls7st index-ls5st \
-	index-ls9sr index-ls8sr index-ls7sr index-ls5sr index-all index-landsat index-landsat-sr index-landsat-st index-gm index-s2gm index-s2gm-lowres index-flood
+	index-ls9sr index-ls8sr index-ls7sr index-ls5sr index-all index-landsat index-landsat-sr index-landsat-st index-gm index-s2gm index-s2gm-lowres index-flood index-fabdem index-copdem
 
 index-all: index-s2l2a index-landsat index-s1rtc index-gm ## Index Sentinel-2 + Landsat + Sentinel-1 + S2 GeoMAD
 	@echo "$(GREEN)All products indexed successfully!$(NC)"
@@ -369,6 +369,24 @@ index-flood: ## Index Flood Hazard (Bahaya Banjir 2025) from S3
 	           --rename-product='flood_hazard' \
 	           's3://piksel-staging-public-data/flood_hazard/1.0.0/**/*.stac-item.json' \
 	           'flood_hazard'"
+index-fabdem: ## Index FABDEM v1.2 for Indonesia from S3
+	@echo "$(BLUE)Indexing FABDEM v1.2...$(NC)"
+	$(DOCKER_COMPOSE) exec odc \
+	  bash -c "AWS_DEFAULT_REGION=ap-southeast-3 s3-to-dc --stac \
+	           --no-sign-request \
+	           --rename-product='fabdem_indonesia' \
+	           's3://piksel-production-public-data/fabdem_v1_2/stac/*.stac-item.json' \
+	           'fabdem_indonesia'"
+
+index-copdem: ## Index Copernicus DEM GLO-30 via STAC (params: Bbox)
+	@echo "$(BLUE)Indexing Copernicus DEM GLO-30...$(NC)"
+	$(DOCKER_COMPOSE) exec odc \
+	  stac-to-dc --catalog-href='https://earth-search.aws.element84.com/v1/' \
+	            --bbox='$(Bbox)' \
+	            --collections='cop-dem-glo-30' \
+	            --rename-product='cop_dem_glo_30' \
+	            --url-string-replace='s3://copernicus-dem-30m,https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com'
+
 # =========================
 # Utility commands
 # =========================
