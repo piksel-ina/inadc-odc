@@ -127,3 +127,52 @@ def test_products_csv_has_single_flood_hazard_product():
         'flood_hazard',
         'https://raw.githubusercontent.com/piksel-ina/inadc-odc/main/products/flood_hazard.odc-product.yaml',
     ]]
+
+
+def test_fabdem_indonesia_product_definition():
+    product_def, _ = _load_product('fabdem_indonesia.odc-product.yaml')
+    _assert_required_keys(product_def)
+
+    assert product_def['name'] == 'fabdem_indonesia'
+    assert product_def['metadata_type'] == 'eo3'
+    assert product_def['storage']['crs'] == 'EPSG:4326'
+    assert 'CC BY-NC-SA 4.0' in product_def['description']
+
+    assert len(product_def['measurements']) == 1
+    elevation = product_def['measurements'][0]
+    assert elevation['name'] == 'elevation'
+    assert elevation['dtype'] == 'float32'
+    assert elevation['nodata'] == -9999
+    assert elevation['units'] == 'metre'
+
+
+def test_cop_dem_glo_30_product_definition():
+    product_def, _ = _load_product('cop_dem_glo_30.odc-product.yaml')
+    _assert_required_keys(product_def)
+
+    assert product_def['name'] == 'cop_dem_glo_30'
+    assert product_def['metadata_type'] == 'eo3'
+    assert product_def['storage']['crs'] == 'EPSG:4326'
+
+    assert len(product_def['measurements']) == 1
+    data = product_def['measurements'][0]
+    assert data['name'] == 'data'
+    assert data['aliases'] == ['elevation']
+    assert data['dtype'] == 'float32'
+    assert str(data['nodata']).lower() == 'nan'
+
+
+def test_dem_products_are_valid_datacube_products():
+    datacube = pytest.importorskip('datacube')
+    from datacube.model import Product
+
+    for filename in ('fabdem_indonesia.odc-product.yaml', 'cop_dem_glo_30.odc-product.yaml'):
+        product_def, _ = _load_product(filename)
+        Product.validate(product_def)
+
+
+def test_products_csv_has_dem_products():
+    with open('products.csv', 'r') as f:
+        rows = dict(line.strip().split(',', 1) for line in f if line.strip())
+    for name in ('fabdem_indonesia', 'cop_dem_glo_30'):
+        assert rows[name].endswith(f'/products/{name}.odc-product.yaml')

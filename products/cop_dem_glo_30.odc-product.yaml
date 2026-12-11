@@ -1,0 +1,28 @@
+# Copernicus DEM GLO-30 (30 m digital surface model), indexed from the Earth
+# Search cop-dem-glo-30 STAC collection. The STAC asset is named "data", so the
+# measurement is "data" with "elevation" as an alias.
+# Licence: Copernicus DEM licence, free use with attribution.
+# Attribution: (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH
+# 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights
+# reserved.
+---
+name: cop_dem_glo_30
+description: Copernicus DEM GLO-30 digital surface model (30 m), global coverage indexed for the Indonesia GeoMAD extent.
+metadata_type: eo3
+
+metadata:
+  product:
+    name: cop_dem_glo_30
+
+storage:
+  crs: EPSG:4326
+  resolution:
+    longitude: 0.0002777777777777778
+    latitude: -0.0002777777777777778
+
+measurements:
+  - name: data
+    aliases: [elevation]
+    units: metre
+    dtype: float32
+    nodata: .nan
