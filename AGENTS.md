@@ -18,7 +18,7 @@ make init-db  # initialises the ODC database schema (run once after first `up`)
 ## Key paths
 
 - `docker-compose.yml` — compose file (repo root); services `postgres` + `odc`
-- `Dockerfile` — ODC image; uses `uv` with `pyproject.toml` (pinned `datacube==1.9.18`)
+- `Dockerfile` — ODC image; uses `uv` with `pyproject.toml` (pinned `datacube==1.9.23`)
 - `pyproject.toml` / `uv.lock` — ODC Python dependencies
 - `entrypoint.sh` — ODC container entrypoint
 - `products/*.yaml` — ODC product definitions, mounted into the container at `/home/venv/products/`

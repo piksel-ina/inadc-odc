@@ -1,7 +1,7 @@
 [project]
 name = "odc-app"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
   
   # Core ODC packages
@@ -9,7 +9,7 @@ dependencies = [
   "odc-stac",
   "odc-cloud",
   "odc-apps-dc-tools>=1.9.9",
-  "datacube==1.9.18",
+  "datacube==1.9.23",
 
   # Additional dependencies
   "boto3",
